@@ -57,9 +57,7 @@ class JupyterMixin:
 
 
 def _render_segments(segments: Iterable[Segment]) -> str:
-    def escape(text: str) -> str:
-        """Escape html."""
-        return text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+    from html import escape
 
     fragments: list[str] = []
     append_fragment = fragments.append
@@ -72,7 +70,7 @@ def _render_segments(segments: Iterable[Segment]) -> str:
             rule = style.get_html_style(theme)
             text = f'<span style="{rule}">{text}</span>' if rule else text
             if style.link:
-                text = f'<a href="{style.link}" target="_blank">{text}</a>'
+                text = f'<a href="{escape(style.link)}" target="_blank">{text}</a>'
         append_fragment(text)
 
     code = "".join(fragments)

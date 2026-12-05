@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+### Fixed
+
+- Fixed hyperlink URLs not being escaped in `Console.export_html` and Jupyter output
+
 ### Changed
 
 - Dropped support for Python 3.9

@@ -1,4 +1,7 @@
 from rich.console import Console
+from rich.jupyter import _render_segments
+from rich.segment import Segment
+from rich.style import Style
 
 
 def test_jupyter():
@@ -30,3 +33,12 @@ def test_jupyter_lines_env():
     console = Console(
         width=40, _environ={"JUPYTER_LINES": "broken"}, force_jupyter=True
     )
+
+
+def test_render_segments_escapes_link() -> None:
+    html = _render_segments([Segment("Click", Style(link='" onmouseover="alert(1)'))])
+    print(repr(html))
+    assert (
+        '<a href="&quot; onmouseover=&quot;alert(1)" target="_blank">Click</a>' in html
+    )
+    assert 'onmouseover="alert(1)"' not in html
