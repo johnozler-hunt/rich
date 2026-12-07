@@ -60,3 +60,10 @@ def test_title():
         None,
         [(ControlType.SET_WINDOW_TITLE, "hello")],
     )
+
+
+def test_title_strips_osc_terminators():
+    # A bell or escape in the title would end the OSC string early, and the rest of
+    # the title would then be read by the terminal as commands.
+    control = Control.title("build\x07\x1b]52;c;cHduZWQ=\x07")
+    assert str(control) == "\x1b]0;build]52;c;cHduZWQ=\x07"

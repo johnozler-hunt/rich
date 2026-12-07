@@ -7,6 +7,7 @@ from random import getrandbits
 from typing import Any, Iterable, Union, cast
 
 from . import errors
+from ._osc import strip_osc_terminators
 from .color import Color, ColorParseError, ColorSystem, blend_rgb
 from .repr import Result, rich_repr
 from .terminal_theme import DEFAULT_TERMINAL_THEME, TerminalTheme
@@ -712,9 +713,8 @@ class Style:
         attrs = self._ansi or self._make_ansi_codes(color_system)
         rendered = f"\x1b[{attrs}m{text}\x1b[0m" if attrs else text
         if self._link and not legacy_windows:
-            rendered = (
-                f"\x1b]8;id={self._link_id};{self._link}\x1b\\{rendered}\x1b]8;;\x1b\\"
-            )
+            link = strip_osc_terminators(self._link)
+            rendered = f"\x1b]8;id={self._link_id};{link}\x1b\\{rendered}\x1b]8;;\x1b\\"
         return rendered
 
     def test(self, text: str | None = None) -> None:

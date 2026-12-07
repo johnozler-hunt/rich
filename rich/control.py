@@ -1,6 +1,7 @@
 import time
 from typing import TYPE_CHECKING, Callable, Final, Iterable
 
+from ._osc import strip_osc_terminators
 from .segment import ControlCode, ControlType, Segment
 
 if TYPE_CHECKING:
@@ -41,7 +42,7 @@ CONTROL_CODES_FORMAT: dict[int, Callable[..., str]] = {
     ControlType.CURSOR_MOVE_TO_COLUMN: lambda param: f"\x1b[{param+1}G",
     ControlType.ERASE_IN_LINE: lambda param: f"\x1b[{param}K",
     ControlType.CURSOR_MOVE_TO: lambda x, y: f"\x1b[{y+1};{x+1}H",
-    ControlType.SET_WINDOW_TITLE: lambda title: f"\x1b]0;{title}\x07",
+    ControlType.SET_WINDOW_TITLE: lambda title: f"\x1b]0;{strip_osc_terminators(title)}\x07",
 }
 
 

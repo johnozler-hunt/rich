@@ -162,6 +162,15 @@ def test_render():
     assert Style().render("foo") == "foo"
 
 
+def test_render_link_strips_osc_terminators():
+    style = Style(link="https://example.org\x07\x1b[2J")
+    # A bell or escape in the URL would end the OSC 8 string early, and the rest of
+    # the URL would then be read by the terminal as commands.
+    assert style.render("foo") == (
+        f"\x1b]8;id={style.link_id};https://example.org[2J\x1b\\foo\x1b]8;;\x1b\\"
+    )
+
+
 def test_test():
     Style(color="red").test("hello")
 
